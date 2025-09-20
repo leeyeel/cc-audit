@@ -1,0 +1,16 @@
+{
+  "name": "Sentry",
+  "aliases": [
+    "Sentry"
+  ],
+  "hashes": [],
+  "licenseRegex": "Sentry|(MIT|Apache|BSD)",
+  "symbols": [
+    "Sentry",
+    "captureException",
+    "init",
+    "withScope",
+    "setUser",
+    "startSpan"
+  ]
+}

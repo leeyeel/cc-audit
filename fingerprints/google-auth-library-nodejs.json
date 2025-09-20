@@ -1,0 +1,15 @@
+{
+  "name": "google-auth-library-nodejs",
+  "aliases": [
+    "google-auth-library-nodejs",
+    "googleapis",
+    "google api"
+  ],
+  "hashes": [],
+  "licenseRegex": "google\\-auth\\-library\\-nodejs|googleapis|google\\ api|(Apache|Apache-2.0)",
+  "symbols": [
+    "GoogleAuth",
+    "JWT",
+    "OAuth2Client"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "@anthropic-ai/claude-code",
+  "aliases": [
+    "@anthropic-ai/claude-code"
+  ],
+  "hashes": [],
+  "licenseRegex": "@anthropic\\-ai/claude\\-code|(MIT|Apache|BSD|ISC|Unicode|ICU)",
+  "symbols": []
+}

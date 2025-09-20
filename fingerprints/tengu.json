@@ -1,0 +1,11 @@
+{
+  "name": "Tengu",
+  "aliases": [
+    "Tengu"
+  ],
+  "hashes": [],
+  "licenseRegex": "Tengu|(MIT|Apache|BSD|ISC|Unicode|ICU)",
+  "symbols": [
+    "tengu"
+  ]
+}

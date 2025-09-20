@@ -1,0 +1,16 @@
+{
+  "name": "@aws-sdk/signature-v4",
+  "aliases": [
+    "@aws-sdk/signature-v4",
+    "AWS SDK",
+    "aws-sdk",
+    "aws sdk"
+  ],
+  "hashes": [],
+  "licenseRegex": "@aws\\-sdk/signature\\-v4|AWS\\ SDK|aws\\-sdk|aws\\ sdk|(Apache|Apache-2.0)",
+  "symbols": [
+    "SignatureV4",
+    "sign",
+    "sha256"
+  ]
+}

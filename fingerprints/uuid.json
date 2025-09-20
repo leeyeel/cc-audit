@@ -1,0 +1,14 @@
+{
+  "name": "uuid",
+  "aliases": [
+    "uuid"
+  ],
+  "hashes": [],
+  "licenseRegex": "uuid|(MIT License)",
+  "symbols": [
+    "v4",
+    "v1",
+    "validate",
+    "version"
+  ]
+}

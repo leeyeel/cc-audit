@@ -1,0 +1,12 @@
+{
+  "name": "dotenv",
+  "aliases": [
+    "dotenv"
+  ],
+  "hashes": [],
+  "licenseRegex": "dotenv|(BSD|BSD-2-Clause|MIT)",
+  "symbols": [
+    "config",
+    "parse"
+  ]
+}

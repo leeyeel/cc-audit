@@ -1,0 +1,14 @@
+{
+  "name": "vscode",
+  "aliases": [
+    "vscode"
+  ],
+  "hashes": [],
+  "licenseRegex": "vscode|(MIT License)",
+  "symbols": [
+    "commands",
+    "window",
+    "workspace",
+    "ExtensionContext"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "LangChain.js",
+  "aliases": [
+    "LangChain.js"
+  ],
+  "hashes": [],
+  "licenseRegex": "LangChain\\.js|(MIT License)",
+  "symbols": [
+    "ChatOpenAI",
+    "PromptTemplate",
+    "LLMChain"
+  ]
+}

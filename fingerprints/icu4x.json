@@ -1,0 +1,13 @@
+{
+  "name": "icu4x",
+  "aliases": [
+    "icu4x"
+  ],
+  "hashes": [],
+  "licenseRegex": "icu4x|(Unicode|ICU)",
+  "symbols": [
+    "DataProvider",
+    "Locale",
+    "FixedDecimalFormatter"
+  ]
+}

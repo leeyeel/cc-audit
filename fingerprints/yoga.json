@@ -1,0 +1,17 @@
+{
+  "name": "Yoga",
+  "aliases": [
+    "Yoga",
+    "yoga-layout",
+    "facebook/yoga",
+    "Yoga"
+  ],
+  "hashes": [],
+  "licenseRegex": "Yoga|yoga\\-layout|facebook/yoga|Yoga|(MIT License)",
+  "symbols": [
+    "Yoga",
+    "Node",
+    "ALIGN_CENTER",
+    "FLEX_DIRECTION_ROW"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Fabric.js",
+  "aliases": [
+    "Fabric.js"
+  ],
+  "hashes": [],
+  "licenseRegex": "Fabric\\.js|(MIT License)",
+  "symbols": [
+    "fabric",
+    "Canvas",
+    "Image",
+    "Object"
+  ]
+}

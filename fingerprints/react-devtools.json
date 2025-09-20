@@ -1,0 +1,11 @@
+{
+  "name": "React DevTools",
+  "aliases": [
+    "React DevTools"
+  ],
+  "hashes": [],
+  "licenseRegex": "React\\ DevTools|(MIT License)",
+  "symbols": [
+    "__REACT_DEVTOOLS_GLOBAL_HOOK__"
+  ]
+}

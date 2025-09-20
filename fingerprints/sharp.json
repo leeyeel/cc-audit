@@ -1,0 +1,15 @@
+{
+  "name": "sharp",
+  "aliases": [
+    "sharp"
+  ],
+  "hashes": [],
+  "licenseRegex": "sharp|(Apache|Apache-2.0|LGPL|AGPL|commercial)",
+  "symbols": [
+    "sharp",
+    "metadata",
+    "resize",
+    "toBuffer",
+    "toFormat"
+  ]
+}

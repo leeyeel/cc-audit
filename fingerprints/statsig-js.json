@@ -1,0 +1,9 @@
+{
+  "name": "statsig-js",
+  "aliases": [
+    "statsig-js"
+  ],
+  "hashes": [],
+  "licenseRegex": "statsig\\-js|(MIT|Apache|BSD|ISC|Unicode|ICU)",
+  "symbols": []
+}

@@ -1,0 +1,12 @@
+{
+  "name": "jsdom",
+  "aliases": [
+    "jsdom"
+  ],
+  "hashes": [],
+  "licenseRegex": "jsdom|(MIT License)",
+  "symbols": [
+    "JSDOM",
+    "VirtualConsole"
+  ]
+}

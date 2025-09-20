@@ -1,0 +1,9 @@
+{
+  "name": "node-fetch",
+  "aliases": [
+    "node-fetch"
+  ],
+  "hashes": [],
+  "licenseRegex": "node\\-fetch|(MIT|Apache|BSD|ISC|Unicode|ICU)",
+  "symbols": []
+}

@@ -1,0 +1,15 @@
+{
+  "name": "undici",
+  "aliases": [
+    "undici"
+  ],
+  "hashes": [],
+  "licenseRegex": "undici|(MIT License)",
+  "symbols": [
+    "fetch",
+    "Agent",
+    "Client",
+    "Pool",
+    "setGlobalDispatcher"
+  ]
+}

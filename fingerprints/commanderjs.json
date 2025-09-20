@@ -1,0 +1,14 @@
+{
+  "name": "commander.js",
+  "aliases": [
+    "commander.js"
+  ],
+  "hashes": [],
+  "licenseRegex": "commander\\.js|(MIT License)",
+  "symbols": [
+    "Command",
+    "Option",
+    "program",
+    "parse"
+  ]
+}

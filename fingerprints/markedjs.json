@@ -1,0 +1,15 @@
+{
+  "name": "Marked.js",
+  "aliases": [
+    "Marked.js"
+  ],
+  "hashes": [],
+  "licenseRegex": "Marked\\.js|(MIT License)",
+  "symbols": [
+    "marked",
+    "Lexer",
+    "Parser",
+    "Renderer",
+    "Token"
+  ]
+}

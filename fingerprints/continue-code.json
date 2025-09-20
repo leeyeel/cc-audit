@@ -1,0 +1,13 @@
+{
+  "name": "Continue Code",
+  "aliases": [
+    "Continue Code"
+  ],
+  "hashes": [],
+  "licenseRegex": "Continue\\ Code|(MIT|Apache|BSD|ISC|Unicode|ICU)",
+  "symbols": [
+    "continue",
+    "ide",
+    "code"
+  ]
+}

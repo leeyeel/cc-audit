@@ -1,0 +1,9 @@
+{
+  "name": "sentry-javascript",
+  "aliases": [
+    "sentry-javascript"
+  ],
+  "hashes": [],
+  "licenseRegex": "sentry\\-javascript|(MIT|Apache|BSD|ISC|Unicode|ICU)",
+  "symbols": []
+}

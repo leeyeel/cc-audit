@@ -1,0 +1,14 @@
+{
+  "name": "yargs_commander",
+  "hashes": [],
+  "licenseRegex": "yargs|commander|MIT License",
+  "symbols": [
+    "command",
+    "option",
+    "alias",
+    "demandOption",
+    "default",
+    "parse",
+    "argv"
+  ]
+}

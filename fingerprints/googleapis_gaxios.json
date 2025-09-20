@@ -1,0 +1,14 @@
+{
+  "name": "googleapis/gaxios",
+  "aliases": [
+    "googleapis/gaxios",
+    "googleapis",
+    "google api"
+  ],
+  "hashes": [],
+  "licenseRegex": "googleapis/gaxios|googleapis|google\\ api|(Apache|Apache-2.0)",
+  "symbols": [
+    "Gaxios",
+    "GaxiosError"
+  ]
+}

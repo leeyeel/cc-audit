@@ -1,0 +1,25 @@
+{
+  "name": "cc-audit",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "beautify": "bash scripts/00_beautify.sh cli.js",
+    "split": "node scripts/10_split.js work/cli.beauty.js work/chunks",
+    "fingerprint": "node scripts/20_fingerprint_and_clean.js work/chunks work/clean/src",
+    "bundle": "node scripts/25_make_index.js work/clean/src work/clean/index.js && esbuild work/clean/index.js --bundle --format=esm --platform=node --legal-comments=none --tree-shaking=true --outfile=work/clean/bundle.js && prettier --parser babel --write work/clean/bundle.js",
+    "graph": "node scripts/30_build_graph.js work/clean/src work/graph.json",
+    "diff": "node scripts/40_diff_graphs.js baselines/last/graph.json work/graph.json work/report.json && node scripts/50_render_report.js work/report.json && bash scripts/60_cli_semantic_snapshot.sh work/cli-help",
+    "pipeline": "bash scripts/99_pipeline.sh"
+  },
+  "devDependencies": {
+    "@babel/parser": "^7.25.0",
+    "@babel/traverse": "^7.25.0",
+    "@babel/types": "^7.25.0",
+    "@babel/generator": "^7.25.0",
+    "esbuild": "^0.23.0",
+    "prettier": "^3.3.3",
+    "terser": "^5.31.0"
+  }
+}

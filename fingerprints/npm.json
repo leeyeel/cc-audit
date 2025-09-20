@@ -1,0 +1,14 @@
+{
+  "name": "npm",
+  "aliases": [
+    "npm"
+  ],
+  "hashes": [],
+  "licenseRegex": "npm|(Artistic|ISC|MIT)",
+  "symbols": [
+    "npm",
+    "load",
+    "config",
+    "exec"
+  ]
+}

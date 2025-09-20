@@ -1,0 +1,17 @@
+{
+  "name": "AWS SDK for Javascript",
+  "aliases": [
+    "AWS SDK for Javascript",
+    "AWS SDK",
+    "aws-sdk",
+    "aws sdk"
+  ],
+  "hashes": [],
+  "licenseRegex": "AWS\\ SDK\\ for\\ Javascript|AWS\\ SDK|aws\\-sdk|aws\\ sdk|(MIT|Apache|BSD|ISC|Unicode|ICU)",
+  "symbols": [
+    "S3Client",
+    "DynamoDBClient",
+    "SendCommand",
+    "PutObjectCommand"
+  ]
+}

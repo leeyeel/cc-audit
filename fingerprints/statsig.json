@@ -1,0 +1,9 @@
+{
+  "name": "Statsig",
+  "aliases": [
+    "Statsig"
+  ],
+  "hashes": [],
+  "licenseRegex": "Statsig|(MIT|Apache|BSD|ISC|Unicode|ICU)",
+  "symbols": []
+}

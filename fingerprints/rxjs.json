@@ -1,0 +1,17 @@
+{
+  "name": "rxjs",
+  "aliases": [
+    "rxjs"
+  ],
+  "hashes": [],
+  "licenseRegex": "rxjs|(Apache License|Apache-2.0)",
+  "symbols": [
+    "Observable",
+    "Subject",
+    "from",
+    "of",
+    "pipe",
+    "map",
+    "filter"
+  ]
+}

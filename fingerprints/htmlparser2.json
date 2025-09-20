@@ -1,0 +1,13 @@
+{
+  "name": "htmlparser2",
+  "aliases": [
+    "htmlparser2"
+  ],
+  "hashes": [],
+  "licenseRegex": "htmlparser2|(MIT License)",
+  "symbols": [
+    "Parser",
+    "DomUtils",
+    "parseDocument"
+  ]
+}

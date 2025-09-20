@@ -1,0 +1,14 @@
+{
+  "name": "ws",
+  "aliases": [
+    "ws"
+  ],
+  "hashes": [],
+  "licenseRegex": "ws|(MIT License)",
+  "symbols": [
+    "WebSocket",
+    "Server",
+    "OPEN",
+    "CLOSED"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Zod",
+  "aliases": [
+    "Zod"
+  ],
+  "hashes": [],
+  "licenseRegex": "Zod|(MIT License)",
+  "symbols": [
+    "z",
+    "object",
+    "string",
+    "number",
+    "parse"
+  ]
+}

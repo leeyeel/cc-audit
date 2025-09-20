@@ -1,0 +1,9 @@
+{
+  "name": "web-streams-polyfill",
+  "aliases": [
+    "web-streams-polyfill"
+  ],
+  "hashes": [],
+  "licenseRegex": "web\\-streams\\-polyfill|(MIT|Apache|BSD|ISC|Unicode|ICU)",
+  "symbols": []
+}

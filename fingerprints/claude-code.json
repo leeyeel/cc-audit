@@ -1,0 +1,15 @@
+{
+  "name": "claude-code",
+  "aliases": [
+    "claude-code"
+  ],
+  "hashes": [],
+  "licenseRegex": "claude\\-code|(MIT|Apache|BSD|ISC|Unicode|ICU)",
+  "symbols": [
+    "anthropic",
+    "claude",
+    "mcp",
+    "code",
+    "tool"
+  ]
+}

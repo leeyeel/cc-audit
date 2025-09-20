@@ -1,0 +1,13 @@
+{
+  "name": "highlight.js",
+  "aliases": [
+    "highlight.js"
+  ],
+  "hashes": [],
+  "licenseRegex": "highlight\\.js|(BSD|BSD-3-Clause)",
+  "symbols": [
+    "hljs",
+    "highlight",
+    "highlightAuto"
+  ]
+}

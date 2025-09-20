@@ -1,0 +1,15 @@
+{
+  "name": "ink",
+  "aliases": [
+    "ink",
+    "@vadimdemedes/ink"
+  ],
+  "hashes": [],
+  "licenseRegex": "ink|@vadimdemedes/ink|(MIT License)",
+  "symbols": [
+    "render",
+    "Box",
+    "Text",
+    "useApp"
+  ]
+}

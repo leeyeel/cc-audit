@@ -1,0 +1,12 @@
+{
+  "name": "aws-sdk-js-v3",
+  "aliases": [
+    "aws-sdk-js-v3",
+    "AWS SDK",
+    "aws-sdk",
+    "aws sdk"
+  ],
+  "hashes": [],
+  "licenseRegex": "aws\\-sdk\\-js\\-v3|AWS\\ SDK|aws\\-sdk|aws\\ sdk|(MIT|Apache|BSD|ISC|Unicode|ICU)",
+  "symbols": []
+}

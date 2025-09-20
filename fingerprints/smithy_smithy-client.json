@@ -1,0 +1,13 @@
+{
+  "name": "@smithy/smithy-client",
+  "aliases": [
+    "@smithy/smithy-client"
+  ],
+  "hashes": [],
+  "licenseRegex": "@smithy/smithy\\-client|(Apache|Apache-2.0)",
+  "symbols": [
+    "SmithyException",
+    "SmithyClient",
+    "Command"
+  ]
+}

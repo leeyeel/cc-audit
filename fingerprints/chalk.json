@@ -1,0 +1,16 @@
+{
+  "name": "chalk_colorette_kleur",
+  "hashes": [],
+  "licenseRegex": "chalk|colorette|kleur|MIT License",
+  "symbols": [
+    "cyan",
+    "bold",
+    "yellow",
+    "red",
+    "green",
+    "blue",
+    "magenta",
+    "dim",
+    "underline"
+  ]
+}
