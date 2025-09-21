@@ -57,6 +57,14 @@ function loadFingerprints(dir = 'fingerprints') {
 }
 const FPs = loadFingerprints();
 
+function header(str, n = 8192) { return str.slice(0, Math.min(n, str.length)); }
+function aliasesRegex(fp) {
+  const aliases = Array.isArray(fp.aliases) && fp.aliases.length ? fp.aliases : [fp.name];
+  const esc = aliases.map(a => a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  return new RegExp(`(?:${esc.join('|')})`, 'i');
+}
+
+
 function matchFingerprint(codeStr) {
   const digest = sha256(codeStr);
   let best = { matched: false, via: null, score: 0, lib: null, detail: {} };
@@ -67,12 +75,22 @@ function matchFingerprint(codeStr) {
     }
 
     if (fp.licenseRegex) {
-      try {
-        const re = new RegExp(fp.licenseRegex, 'i');
-        if (re.test(codeStr)) {
-          return { matched: true, via: 'license', score: 0.95, lib: fp.name, detail: { file: fp.file } };
-        }
-      } catch { /* ignore bad regex */ }
+       try {
+         const licRe = new RegExp(fp.licenseRegex, 'i');
+         const head = header(codeStr, 10000);
+         const aliasRe = aliasesRegex(fp);
+
+         const licInHead = licRe.test(head);
+         const aliasInHead = aliasRe.test(head);
+         const licAnywhere = licRe.test(codeStr);
+
+         if (licInHead && aliasInHead) {
+             return { matched: true, via: 'license-strong', score: 0.95, lib: fp.name, detail: { file: fp.file } };
+         } else if (licAnywhere || aliasInHead) {
+             const sc = 0.62;
+             if (sc > best.score) best = { matched: true, via: 'license-weak', score: sc, lib: fp.name, detail: { file: fp.file } };
+         }
+       } catch { /* ignore bad regex */ }
     }
 
     if (Array.isArray(fp.symbols) && fp.symbols.length) {
@@ -87,6 +105,20 @@ function matchFingerprint(codeStr) {
     }
   }
   return best;
+}
+
+function looksLikeWasmBytes(str) {
+  const head = str.slice(0, 1024);
+  if (!/Uint8Array\s*\(\s*\[/.test(head)) return false;
+  const m = str.match(/Uint8Array\s*\(\s*\[\s*([\d\s,]+)/);
+  if (!m) return false;
+  const nums = m[1].split(/\s*,\s*/).slice(0, 8).map(n => parseInt(n || '0',10));
+  return nums[0]===0x00 && nums[1]===0x61 && nums[2]===0x73 && nums[3]===0x6D;
+}
+
+function looksLikePackedStringArray(str) {
+  if (!/\[\s*\d+(?:\s*,\s*\d+){512,}\s*\]/.test(str)) return false; // 512+ 数字
+  return /fromCharCode|TextDecoder|atob|Buffer\.from/.test(str);
 }
 
 function heuristicScore(codeStr) {
@@ -141,6 +173,29 @@ for (const f of fs.readdirSync(CHUNKS_DIR).filter(x => x.endsWith('.js'))) {
     let lib = fp.lib || null;
     let detail = fp.detail || {};
 
+    if (looksLikeWasmBytes(s) || looksLikePackedStringArray(s)) {
+        manifest.push({
+        file: f, kind, sha256: sha256(s), label: 'third_party',
+        via: looksLikeWasmBytes(s) ? 'wasm-bytes' : 'packed-strings',
+        score: 0.99
+        });
+        continue;
+    }
+
+    const meta = (CHUNKS_META.items || []).find(it => it.file === f);
+    const heur = meta?.heuristics || [];
+    const isBigLiteralHit = heur.includes('big-array') || heur.includes('big-object');
+
+    const hasStrongFP = fp.via === 'hash' || fp.via === 'license';
+    if (isBigLiteralHit && !hasStrongFP) {
+        manifest.push({
+        file: f, kind, sha256: sha256(s), label: 'third_party',
+        via: 'big-literal-heuristic', score: 0.91,
+        fp: fp.matched ? { lib: fp.lib, via: fp.via, score: fp.score, detail: fp.detail } : null
+        });
+        continue; 
+    }
+
     if (ENABLE_HEURISTIC_FOR_HIT) {
       const hs = heuristicScore(s);
       if (hs > score) { score = hs; via = 'heuristic'; lib = null; detail = {}; }
@@ -160,21 +215,21 @@ for (const f of fs.readdirSync(CHUNKS_DIR).filter(x => x.endsWith('.js'))) {
     let label = 'first_party';
     let via = null;
     let score = 0;
-
     if (RESIDUAL_STRONG_ONLY) {
-      if (fp.via === 'hash' || fp.via === 'license') {
-        label = fp.score >= RESIDUAL_MIN_SCORE ? 'third_party' : 'first_party';
-        via = fp.via; score = fp.score;
+      if (fp.via === 'hash' || fp.via === 'license-strong') {
+          label = fp.score >= RESIDUAL_MIN_SCORE ? 'third_party' : 'first_party';
+          via = fp.via; score = fp.score;
       } else {
-        label = 'first_party'; via = 'residual-strong-only'; score = 0;
-      }
+          label = 'first_party'; via = 'residual-strong-only'; score = 0;
+        }
     } else {
-      const eff = (fp.via === 'hash' || fp.via === 'license') ? fp.score :
-                  (fp.via === 'symbols' ? Math.min(fp.score, 0.85) : 0);
-      label = eff >= Math.max(RESIDUAL_MIN_SCORE, 0.85) ? 'third_party' : 'first_party';
-      via = fp.via || null; score = eff;
+       const eff =
+           fp.via === 'hash' || fp.via === 'license-strong' ? fp.score :
+           fp.via === 'license-weak' ? Math.min(fp.score, 0.70) :
+           fp.via === 'symbols' ? Math.min(fp.score, 0.75) : 0;
+       label = eff >= Math.max(RESIDUAL_MIN_SCORE, 0.90) ? 'third_party' : 'first_party';
+       via = fp.via || null; score = eff;
     }
-
     manifest.push({
       file: f, kind, sha256: sha256(s), label,
       fp: fp.matched ? { lib: fp.lib, via: fp.via, score: fp.score, detail: fp.detail } : null,
